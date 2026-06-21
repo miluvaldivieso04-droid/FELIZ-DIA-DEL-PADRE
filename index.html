@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día del Padre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle, #1a1a2e 0%, #0f0c1b 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            color: #ffffff;
+        }
+
+        /* Contenedor de pantallas */
+        .screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.9) translateY(20px);
+        }
+
+        /* TARJETA PRINCIPAL */
+        .card {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 
+                        inset 0 0 20px rgba(212, 175, 55, 0.05);
+            max-width: 550px;
+            width: 90%;
+            position: relative;
+            /* Animación elegante de entrada */
+            animation: elegantFadeIn 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        /* Detalles dorados */
+        .card::before, .card::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #d4af37;
+        }
+        .card::before { top: 15px; left: 15px; border-right: none; border-bottom: none; }
+        .card::after { bottom: 15px; right: 15px; border-left: none; border-top: none; }
+
+        .subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #f3e5ab, #d4af37, #aa7c11, #f3e5ab);
+            background-size: 200% auto;
+            /* Solución a la advertencia de VS Code */
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+
+        .divider {
+            height: 1px;
+            width: 60%;
+            background: linear-gradient(to right, transparent, #d4af37, transparent);
+            margin: 0 auto 30px auto;
+        }
+
+        /* Botón Elegante */
+        .btn-elegant {
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 12px 30px;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        .btn-elegant:hover {
+            background: #d4af37;
+            color: #0f0c1b;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* SEGUNDA PANTALLA: EL GATO Y EL MENSAJE */
+        .cat-container {
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            padding: 2rem;
+        }
+
+        /* Gato Animado en CSS puro (Saltando/Bailando) */
+        .cat-animation {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px auto;
+            position: relative;
+            animation: catJump 0.6s infinite alternate cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+
+        .cat-body {
+            width: 80px;
+            height: 80px;
+            background: #e0e0e0;
+            border-radius: 50% 50% 45% 45%;
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+        }
+
+        /* Orejas */
+        .cat-body::before, .cat-body::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 20px solid #e0e0e0;
+        }
+        .cat-body::before { left: 6px; transform: rotate(-15deg); }
+        .cat-body::after { right: 6px; transform: rotate(15deg); }
+
+        /* Ojos y sonrisa */
+        .cat-face {
+            position: absolute;
+            top: 25px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 15px;
+        }
+        .cat-face::before, .cat-face::after {
+            content: '•';
+            color: #2c3e50;
+            font-size: 24px;
+            line-height: 0;
+        }
+        .cat-mouth {
+            position: absolute;
+            top: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #2c3e50;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Patitas */
+        .cat-legs {
+            position: absolute;
+            bottom: -5px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 20px;
+        }
+        .foot {
+            width: 18px;
+            height: 12px;
+            background: #c2c2c2;
+            border-radius: 5px 5px 3px 3px;
+        }
+
+        /* Cola alegre */
+        .cat-tail {
+            width: 15px;
+            height: 40px;
+            background: #c2c2c2;
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            border-radius: 10px;
+            transform-origin: bottom center;
+            animation: tailWag 0.3s infinite alternate;
+        }
+
+        /* Texto emotivo final */
+        .final-title {
+            font-size: 1.8rem;
+            color: #64b5f6;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .final-message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #f5f5f5;
+            font-weight: 300;
+        }
+
+        .final-message span {
+            display: block;
+            margin-top: 15px;
+            color: #b0bec5;
+        }
+
+        /* ANIMACIONES KEYFRAMES */
+        @keyframes elegantFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(40px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        @keyframes catJump {
+            0% { transform: translateY(0) scaleY(1); }
+            100% { transform: translateY(-35px) scaleY(1.05); }
+        }
+
+        @keyframes tailWag {
+            0% { transform: rotate(-10deg); }
+            100% { transform: rotate(20deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="screen1" class="screen">
+        <div class="card">
+            <p class="subtitle">Con la mayor admiración</p>
+            <h1 class="title">FELIZ DÍA DEL PADRE</h1>
+            <div class="divider"></div>
+            <button class="btn-elegant" onclick="changeScreen()">Ver Mensaje Especial</button>
+        </div>
+    </div>
+
+    <div id="screen2" class="screen hidden">
+        <div class="cat-container">
+            <div class="cat-animation">
+                <div class="cat-tail"></div>
+                <div class="cat-body">
+                    <div class="cat-face"></div>
+                    <div class="cat-mouth">w</div>
+                    <div class="cat-legs">
+                        <div class="foot"></div>
+                        <div class="foot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="final-title">¡Feliz Día del Padre a todos los papás! 💙</h2>
+            <p class="final-message">
+                Hoy es un buen momento para reconocer el esfuerzo, la dedicación y el amor que entregan cada día. Gracias por su apoyo, por sus enseñanzas y por siempre dar lo mejor de ustedes.
+                <span>Que pasen un día lleno de alegría, cariño y momentos especiales.</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function changeScreen() {
+            // Oculta la primera pantalla con transición
+            document.getElementById('screen1').classList.add('hidden');
+            
+            // Muestra la segunda pantalla después de un breve instante
+            setTimeout(() => {
+                document.getElementById('screen2').classList.remove('hidden');
+            }, 400);
+        }
+    </script>
+
+</body>
+</html>
